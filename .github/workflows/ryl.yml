@@ -1,0 +1,49 @@
+---
+name: lint YAML with ryl
+
+on:
+    push:
+        branches:
+            - '**'
+            - '!**release**'
+        tags-ignore:
+            # I tag release pushes but those should have already been tested
+            - 'release-*'
+        paths:
+            - '**.yml'
+            - '.ryl.toml'
+    pull_request:
+        branches:
+            - '**'
+        paths:
+            - '**.yml'
+            - '.ryl.toml'
+
+# https://github.com/owenlamont/ryl/releases
+env:
+    RYL_VERSION: v0.30.1
+    RYL_ASSET: ryl-x86_64-unknown-linux-musl.tar.gz
+
+jobs:
+    ryl:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - name: Install ryl from GitHub release
+              run: |
+                dir="$RUNNER_TEMP/ryl"
+                mkdir -p "$dir"
+                cd "$dir"
+                base="https://github.com/owenlamont/ryl/releases/download/$RYL_VERSION"
+                curl -fsSL -O "$base/$RYL_ASSET"
+                curl -fsSL -O "$base/SHA256SUMS"
+                grep "$RYL_ASSET" SHA256SUMS | sha256sum --check -
+                tar -xzf "$RYL_ASSET"
+                bin=$(find "$dir" -type f -name ryl | head -n 1)
+                test -n "$bin"
+                chmod +x "$bin"
+                dirname "$bin" >> "$GITHUB_PATH"
+            - name: ryl version
+              run: ryl --version
+            - name: ryl on workflows
+              run: ryl check -c .ryl.toml .github/workflows perl-module-*.yml

@@ -1,3 +1,4 @@
+---
 # brian's GitHub Actions demonstrations
 # This file is licensed under the Artistic License 2.0
 #
@@ -21,10 +22,10 @@ on:
             - 'macos**'
 jobs:
     check:
-        runs-on: windows-2019
+        runs-on: windows-latest
 
         steps:
-            - uses: actions/checkout@v2
+            - uses: actions/checkout@v7
             - name: Platform check
               run: uname -a
             - name: Just pass

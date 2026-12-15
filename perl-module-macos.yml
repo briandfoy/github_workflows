@@ -76,7 +76,7 @@ jobs:
         environment: automated_testing
         runs-on: macOS-latest
         steps:
-            - uses: actions/checkout@v5
+            - uses: actions/checkout@v7
             - name: git corrections
               run: |
                 git config --global --add safe.directory "$(pwd)"
@@ -97,18 +97,19 @@ jobs:
               continue-on-error: true
               uses: actions/cache/restore@v6
               with:
-                key: ${{ runner.os }}-perl-modules
-                path: |
-                  /opt/homebrew/Cellar/perl/*/lib
-                  /opt/homebrew/Cellar/perl/*/bin
+                  key: ${{ runner.os }}-perl-modules
+                  path: |
+                    /opt/homebrew/Cellar/perl/*/lib
+                    /opt/homebrew/Cellar/perl/*/bin
 # We cannot reuse cache keys, so we'll delete it and then save it again
 # There are various hacks for this, but GitHub has so far declined to
 # do what so many people want
             - name: Delete cache
               id: delete-cache
+              if: github.event_name != 'pull_request' && github.event_name != 'pull_request_target'
               continue-on-error: true
               env:
-                GH_TOKEN: ${{ github.token }}
+                  GH_TOKEN: ${{ github.token }}
               run: |
                 gh api -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" /repos/${{ github.repository }}/actions/caches \
                   | jq -r '.actions_caches[] | select(.key == "${{ steps.perl-modules-cache-restore.outputs.cache-primary-key }}") | .id' \
@@ -176,11 +177,11 @@ jobs:
 # Now always save the Perl modules in case we updated some versions
             - name: Save cache
               id: perl-modules-cache-save
+              if: always() && github.event_name != 'pull_request' && github.event_name != 'pull_request_target'
               continue-on-error: true
               uses: actions/cache/save@v6
-              if: always()
               with:
-                key: ${{ steps.perl-modules-cache-restore.outputs.cache-primary-key }}
-                path: |
-                  /opt/homebrew/Cellar/perl/*/lib
-                  /opt/homebrew/Cellar/perl/*/bin
+                  key: ${{ steps.perl-modules-cache-restore.outputs.cache-primary-key }}
+                  path: |
+                    /opt/homebrew/Cellar/perl/*/lib
+                    /opt/homebrew/Cellar/perl/*/bin

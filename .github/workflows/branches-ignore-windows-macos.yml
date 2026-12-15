@@ -1,3 +1,4 @@
+---
 # brian's GitHub Actions demonstrations
 # This file is licensed under the Artistic License 2.0
 #
@@ -23,7 +24,7 @@ jobs:
         runs-on: ubuntu-latest
 
         steps:
-            - uses: actions/checkout@v2
+            - uses: actions/checkout@v7
             - name: Platform check
               run: uname -a
             - name: Just pass
