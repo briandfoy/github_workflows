@@ -1,6 +1,28 @@
 # Changes
 
-These are the changes for [brian's Perl module GitHub workflows](https://github.com/briandfoy/github_actions).
+These are the changes for [brian's Perl module GitHub workflows](https://github.com/briandfoy/github_workflows).
+
+## 20261215.001
+
+* Ubuntu runs in my `ghcr.io/perlreview/5.*-modules-amd64` images, for
+perl 5.8 through 5.44, on `ubuntu-latest`
+* Windows runs on `windows-2022` and `windows-2025`
+* Cache the Perl modules between runs, deleting the old cache entry so
+the save can replace it. On Windows, cache all of Strawberry Perl. The
+Windows and macOS cache keys include the perl version. Pull requests
+don't delete or save the cache.
+* Add the `actions: write` permission that the cache deletion needs
+* Update to `actions/checkout@v7`, `actions/cache@v6`,
+`actions/attest-build-provenance@v4`, and `softprops/action-gh-release@v3`
+* Coverage steps can fail without failing the build, and ignore
+`Makefile.PL`. Ubuntu (perl 5.20 and later) and Windows upload to
+Coveralls in parallel mode, with a `coveralls` job that closes the
+build. Windows runs coverage unless the `WINDOWS_SKIP_COVERAGE`
+repository variable is set.
+* Use the `https://www.cpan.org` mirror everywhere
+* Retry `apt-get` commands
+* Ignore branches with `freebsd` in the name
+* Lint the workflows with ryl as well as yamllint
 
 ## 20250126.001
 

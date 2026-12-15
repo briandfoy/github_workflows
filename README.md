@@ -7,6 +7,7 @@ My personal [GitHub workflows](https://github.com/features/actions) for testing 
 * [macOS](perl-module-macos.yml)
 * [Ubuntu](perl-module-ubuntu.yml)
 * [Windows](perl-module-windows.yml)
+* [Release](perl-module-release.yml), which makes a GitHub release from a `release-*` tag
 
 ## Some other demonstrations
 
@@ -53,4 +54,4 @@ want to run some workflows for some situations but not others. Instead of queuei
 ## You might also like
 
 * [brian's Standard Configuration for Perl 5 Modules on AppVeyor](https://github.com/briandfoy/brians_perl_modules_appveyor_config)
-* [brian's basic CLAUDE instructions for Perl Modules](https://github.com/briandfoy/github_workflows)
+* [brian's basic CLAUDE instructions for Perl Modules](https://github.com/briandfoy/claude-briandfoy-perl)
