@@ -144,7 +144,7 @@ jobs:
             - name: Install cpan and multiple modules
               if: vars.EXTRA_CPAN_MODULES != ''
               run: |
-                cpan -M http://www.cpan.org -T ${{ vars.EXTRA_CPAN_MODULES }}
+                cpan -M https://www.cpan.org -T ${{ vars.EXTRA_CPAN_MODULES }}
 # Install the dependencies, again not testing them. This installs the
 # module in the current directory, so we end up installing the module,
 # but that's not a big deal.
