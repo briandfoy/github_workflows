@@ -73,7 +73,7 @@ jobs:
     perl:
         environment: automated_testing
         runs-on: ${{ matrix.os }}
-        # store any secrets in an environment named "testing"
+        # store any secrets in an environment named "automated_testing"
         strategy:
             matrix:
                 os:
