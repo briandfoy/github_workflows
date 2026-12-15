@@ -33,6 +33,10 @@ concurrency:
     group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref || github.run_id }}
     cancel-in-progress: true
 
+permissions:
+    actions: write
+    contents: read
+
 on:
     push:
         branches:
@@ -186,12 +190,19 @@ jobs:
                 perl Makefile.PL
                 make disttest
                 make clean
-# And, coverage reports. Windows Devel::Coverage can't handle threads,
-# so set the env var WINDOWS_SKIP_COVERAGE to skip this part.
+# And, coverage reports. Windows Devel::Cover can't handle threads,
+# so set the repository variable WINDOWS_SKIP_COVERAGE to any value to
+# skip this part. Use a repository variable rather than one in the
+# automated_testing environment so the coveralls job sees it too.
+# Every job uploads to
+# the same Coveralls build in parallel mode, and the coveralls job
+# below closes it once they're all done.
             - name: Run coverage tests
-              if: env.WINDOWS_SKIP_COVERAGE != 0
+              if: vars.WINDOWS_SKIP_COVERAGE == ''
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  COVERALLS_PARALLEL: 1
+                  COVERALLS_FLAG_NAME: ${{ matrix.os }}
               continue-on-error: true
               run: |
                 cpan -M https://www.cpan.org -T Devel::Cover Devel::Cover::Report::Coveralls
@@ -206,3 +217,16 @@ jobs:
               with:
                   key: ${{ steps.perl-cache-check.outputs.cache-primary-key }}
                   path: C:\strawberry
+# Close the parallel Coveralls build that the perl jobs uploaded to.
+# This runs even if some of them failed, so the build doesn't stay
+# open.
+    coveralls:
+        needs: perl
+        if: always() && vars.WINDOWS_SKIP_COVERAGE == ''
+        runs-on: ubuntu-latest
+        steps:
+            - name: Close the Coveralls build
+              continue-on-error: true
+              uses: coverallsapp/github-action@v2
+              with:
+                  parallel-finished: true

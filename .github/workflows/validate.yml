@@ -11,11 +11,13 @@ on:
             - 'release-*'
         paths:
             - '.github/workflows/**.yml'
+            - 'perl-module-*.yml'
     pull_request:
         branches:
             - '**'
         paths:
             - '.github/workflows/**.yml'
+            - 'perl-module-*.yml'
 
 jobs:
     yaml:
@@ -23,7 +25,7 @@ jobs:
         steps:
             - uses: actions/checkout@v7
             - name: 'yamllint on repo workflows'
-              uses: karancode/yamllint-github-action@master
+              uses: karancode/yamllint-github-action@v2
               with:
                   yamllint_file_or_dir: '.github/workflows'
                   yamllint_strict: false
@@ -32,7 +34,7 @@ jobs:
               env:
                   YAMLLINT_CONFIG_FILE: yamllint.config
             - name: 'yamllint on example workflows'
-              uses: karancode/yamllint-github-action@master
+              uses: karancode/yamllint-github-action@v2
               with:
                   yamllint_file_or_dir: './perl-module-*.yml'
                   yamllint_strict: false

@@ -12,7 +12,7 @@ name: check-branch
 on:
     push:
         branches:
-            - '*'
+            - '**'
 # To play with this, choose which OS you want to exclude. Suppose that's
 # macOS. Make a branch that starts with 'macos' after a / (so, macos at
 # the start or a topic branch like topic/macos). Commit and push.
@@ -23,19 +23,19 @@ on:
 
 
 jobs:
-    mac-check-commit-message:
+    mac-check-branch:
         runs-on: macos-latest
         if: "contains(github.ref, '/macos')"
         steps:
             - name: Just pass
               run: true
-    ubuntu-check-commit-message:
+    ubuntu-check-branch:
         runs-on: ubuntu-latest
         if: "contains(github.ref, '/ubuntu')"
         steps:
             - name: Just pass
               run: true
-    windows-check-commit-message:
+    windows-check-branch:
         runs-on: windows-latest
         if: "contains(github.ref, '/windows')"
         steps:

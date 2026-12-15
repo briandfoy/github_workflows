@@ -91,13 +91,14 @@ jobs:
               run: perl -V
 # reload the cache so we don't need to reinstall modules, This can save
 # several minutes. But, if this fails, don't kill the build. We'll have to
-# install
+# install. The key has the perl version so a new Homebrew perl doesn't
+# get XS modules compiled for an older one.
             - name: Load cache
               id: perl-modules-cache-restore
               continue-on-error: true
               uses: actions/cache/restore@v6
               with:
-                  key: ${{ runner.os }}-perl-modules
+                  key: ${{ runner.os }}-${{ env.PERL_VERSION }}-perl-modules
                   path: |
                     /opt/homebrew/Cellar/perl/*/lib
                     /opt/homebrew/Cellar/perl/*/bin
