@@ -2,6 +2,15 @@
 
 These are the changes for [brian's Perl module GitHub workflows](https://github.com/briandfoy/github_workflows).
 
+## 20261218.001
+
+* Ubuntu, macOS, and Windows only test pull requests from forks. The
+push already tests branches in the same repository, so each commit was
+tested twice. The branch name rules now apply to those pull requests
+too, since they only get the push run.
+* Run the coverage tests in parallel, since coverage makes a serial run
+of the tests several times slower
+
 ## 20261215.001
 
 * Ubuntu runs in my `ghcr.io/perlreview/5.*-modules-amd64` images, for

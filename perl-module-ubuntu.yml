@@ -1,5 +1,5 @@
 # brian's standard GitHub Actions Ubuntu config for Perl 5 modules
-# version 20261216.001
+# version 20261218.001
 # https://github.com/briandfoy/github_workflows
 # https://github.com/features/actions
 # This file is licensed under the Artistic License 2.0
@@ -79,6 +79,11 @@ on:
         - cron: "37 3 * * 0"
 jobs:
     perl:
+# For a pull request, only test forks. The push event handles the
+# branches in this repo, so this would test the same commit twice.
+        if: >-
+            github.event_name != 'pull_request'
+            || github.event.pull_request.head.repo.full_name != github.repository
         environment: automated_testing
         runs-on: ${{ matrix.os }}
         strategy:
@@ -192,6 +197,7 @@ jobs:
               continue-on-error: true
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  HARNESS_OPTIONS: j10
                   COVERALLS_PARALLEL: 1
                   COVERALLS_FLAG_NAME: perl-5.${{ matrix.perl-version }}
               run: |
@@ -217,7 +223,7 @@ jobs:
 # open.
     coveralls:
         needs: perl
-        if: always()
+        if: always() && needs.perl.result != 'skipped'
         runs-on: ubuntu-latest
         steps:
             - name: Close the Coveralls build
